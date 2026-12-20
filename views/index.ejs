@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BidGuard AI - Bid Compliance</title>
+
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">BidGuard <span>AI</span></div>
+
+        <a href="/team" class="team-link">
+            OUR TEAM
+        </a>
+    </nav>
+
+
+    <main class="hero">
+
+        <section class="hero-content">
+
+            <div class="badge-top">
+                AI PROCUREMENT COMPLIANCE
+            </div>
+
+            <h1>
+                Verify Bids.<br>
+                <span>Faster & Smarter.</span>
+            </h1>
+
+            <p>
+                Upload tender and bidder documents and let our AI-powered
+                compliance engine identify missing information,
+                mismatches and risks.
+            </p>
+
+
+            <!-- UPLOAD FORM -->
+
+            <form
+                id="uploadForm"
+                action="/upload"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <div class="upload-box" id="uploadBox">
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <h2>
+                        Upload Documents
+                    </h2>
+
+                    <p>
+                        Select multiple PDF files
+                    </p>
+
+
+                    <!-- IMPORTANT: DO NOT CHANGE THIS INPUT -->
+
+                    <input
+                        type="file"
+                        id="documents"
+                        name="documents"
+                        accept=".pdf,application/pdf"
+                        multiple
+                    >
+
+
+                    <!-- LABEL OPENS FILE SELECTOR -->
+
+                    <label
+                        for="documents"
+                        class="browse-button"
+                    >
+                        Choose PDF Files
+                    </label>
+
+
+                    <p class="drag-text">
+                        or drag & drop your files here
+                    </p>
+
+
+                    <!-- SELECTED FILES -->
+
+                    <div id="fileInfo" class="file-info">
+
+                        <strong id="fileCount">
+                            No files selected
+                        </strong>
+
+                        <div id="selectedFiles"></div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="analyzeButton"
+                        disabled
+                    >
+                        Analyze Documents →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="visual">
+
+            <div class="visual-card">
+
+                <div class="visual-header">
+                    <span>COMPLIANCE ENGINE</span>
+                    <span class="online">● ONLINE</span>
+                </div>
+
+
+                <div class="visual-item">
+                    <span>GST Verification</span>
+                    <b>✓</b>
+                </div>
+
+                <div class="visual-item">
+                    <span>MSME / Udyam</span>
+                    <b>✓</b>
+                </div>
+
+                <div class="visual-item">
+                    <span>Financial Turnover</span>
+                    <b>✓</b>
+                </div>
+
+                <div class="visual-item">
+                    <span>OEM Authorization</span>
+                    <b>!</b>
+                </div>
+
+                <div class="visual-item">
+                    <span>Experience Check</span>
+                    <b>✓</b>
+                </div>
+
+                <div class="visual-item">
+                    <span>Blacklisting Check</span>
+                    <b>✓</b>
+                </div>
+
+
+                <div class="risk-box">
+                    <span>RISK ASSESSMENT</span>
+                    <strong>AI Analysis Ready</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <section class="process">
+
+        <h2>How It Works</h2>
+
+        <div class="process-grid">
+
+            <div>
+                <span>01</span>
+                <h3>Upload</h3>
+                <p>Upload tender and bidder PDFs.</p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Analyze</h3>
+                <p>Extract important information.</p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Verify</h3>
+                <p>Cross-check compliance requirements.</p>
+            </div>
+
+            <div>
+                <span>04</span>
+                <h3>Report</h3>
+                <p>View PASS, FAIL and REVIEW results.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        AI-Powered Integrated Bid Compliance Verification Platform
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const fileInput = document.getElementById("documents");
+        const fileCount = document.getElementById("fileCount");
+        const selectedFiles = document.getElementById("selectedFiles");
+        const analyzeButton = document.getElementById("analyzeButton");
+        const uploadBox = document.getElementById("uploadBox");
+        const uploadForm = document.getElementById("uploadForm");
+
+
+        // FILE SELECTED
+
+        fileInput.addEventListener("change", function () {
+
+            console.log("Files selected:", this.files);
+
+            displayFiles(this.files);
+
+        });
+
+
+        // DISPLAY FILES
+
+        function displayFiles(files) {
+
+            selectedFiles.innerHTML = "";
+
+
+            if (!files || files.length === 0) {
+
+                fileCount.textContent = "No files selected";
+
+                analyzeButton.disabled = true;
+
+                return;
+            }
+
+
+            fileCount.textContent =
+                files.length + " file" +
+                (files.length > 1 ? "s" : "") +
+                " selected";
+
+
+            analyzeButton.disabled = false;
+
+
+            for (let i = 0; i < files.length; i++) {
+
+                const file = files[i];
+
+
+                const fileElement = document.createElement("div");
+
+                fileElement.className = "file-item";
+
+                fileElement.textContent =
+                    "📄 " + file.name;
+
+
+                selectedFiles.appendChild(fileElement);
+
+            }
+
+        }
+
+
+        // DRAG OVER
+
+        uploadBox.addEventListener("dragover", function (event) {
+
+            event.preventDefault();
+
+            uploadBox.classList.add("dragging");
+
+        });
+
+
+        // DRAG LEAVE
+
+        uploadBox.addEventListener("dragleave", function () {
+
+            uploadBox.classList.remove("dragging");
+
+        });
+
+
+        // DROP FILES
+
+        uploadBox.addEventListener("drop", function (event) {
+
+            event.preventDefault();
+
+            uploadBox.classList.remove("dragging");
+
+
+            const files = event.dataTransfer.files;
+
+
+            if (!files || files.length === 0) {
+                return;
+            }
+
+
+            const dataTransfer = new DataTransfer();
+
+
+            for (let i = 0; i < files.length; i++) {
+
+                dataTransfer.items.add(files[i]);
+
+            }
+
+
+            fileInput.files = dataTransfer.files;
+
+
+            displayFiles(fileInput.files);
+
+        });
+
+
+        // FORM SUBMIT
+
+        uploadForm.addEventListener("submit", function (event) {
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+
+                event.preventDefault();
+
+                alert("Please select at least one PDF file.");
+
+                return;
+
+            }
+
+
+            analyzeButton.disabled = true;
+
+            analyzeButton.textContent =
+                "Analyzing Documents...";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Compliance Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>AI Bid Compliance Dashboard</h1>
+
+            <p>
+                Automated verification and risk analysis
+            </p>
+
+        </div>
+
+        <a href="/" class="new-analysis">
+            + New Analysis
+        </a>
+
+    </div>
+
+
+    <!-- BIDDER -->
+
+    <div class="bidder-card">
+
+        <span class="label">
+            BIDDER
+        </span>
+
+        <h2>
+            <%= results.bidderName %>
+        </h2>
+
+        <p>
+            Documents analyzed:
+            <strong><%= results.documents.length %></strong>
+        </p>
+
+    </div>
+
+
+    <!-- OVERALL STATUS -->
+
+    <div class="status-card">
+
+        <div>
+
+            <span class="label">
+                OVERALL COMPLIANCE STATUS
+            </span>
+
+            <h2>
+                <%= results.overallStatus %>
+            </h2>
+
+        </div>
+
+        <div class="status-icon">
+
+            <% if (results.failCount > 0) { %>
+
+                ❌
+
+            <% } else if (results.reviewCount > 0) { %>
+
+                ⚠️
+
+            <% } else { %>
+
+                ✅
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card pass">
+
+            <div class="summary-number">
+                <%= results.passCount %>
+            </div>
+
+            <div>
+                <span>PASS</span>
+                <small>Checks passed</small>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card fail">
+
+            <div class="summary-number">
+                <%= results.failCount %>
+            </div>
+
+            <div>
+                <span>FAIL</span>
+                <small>Checks failed</small>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card review">
+
+            <div class="summary-number">
+                <%= results.reviewCount %>
+            </div>
+
+            <div>
+                <span>REVIEW</span>
+                <small>Need verification</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CROSS DOCUMENT -->
+
+    <div class="section">
+
+        <h2>Cross-Document Verification</h2>
+
+        <div class="check-card">
+
+            <div>
+
+                <h3>Company Name Consistency</h3>
+
+                <p>
+                    GST:
+                    <strong>
+                        <%= results.gstCompany || "Not Found" %>
+                    </strong>
+                </p>
+
+                <p>
+                    Udyam:
+                    <strong>
+                        <%= results.udyamCompany || "Not Found" %>
+                    </strong>
+                </p>
+
+            </div>
+
+            <div class="badge <%= results.companyNameCheck.toLowerCase() %>">
+
+                <%= results.companyNameCheck %>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPLIANCE CHECKS -->
+
+    <div class="section">
+
+        <h2>Compliance Checks</h2>
+
+
+        <!-- TURNOVER -->
+
+        <div class="check-card">
+
+            <div class="check-info">
+
+                <h3>Financial Turnover</h3>
+
+                <p>
+                    Required:
+                    ₹ <%= results.requiredTurnover.toLocaleString("en-IN") %>
+                </p>
+
+                <p>
+                    Bidder:
+                    <strong>
+                        <% if (results.bidderTurnover !== null) { %>
+
+                            ₹ <%= results.bidderTurnover.toLocaleString("en-IN") %>
+
+                        <% } else { %>
+
+                            Not Found
+
+                        <% } %>
+                    </strong>
+                </p>
+
+                <% if (results.turnoverReason) { %>
+
+                    <p class="reason">
+                        <%= results.turnoverReason %>
+                    </p>
+
+                <% } %>
+
+            </div>
+
+            <div class="badge <%= results.turnoverCompliance.toLowerCase() %>">
+
+                <%= results.turnoverCompliance %>
+
+            </div>
+
+        </div>
+
+
+        <!-- OEM -->
+
+        <div class="check-card">
+
+            <div class="check-info">
+
+                <h3>OEM Authorization</h3>
+
+                <p>
+                    Valid Until:
+                    <strong>
+                        <%= results.oemExpiryDate || "Not Found" %>
+                    </strong>
+                </p>
+
+                <% if (results.oemReason) { %>
+
+                    <p class="reason">
+                        <%= results.oemReason %>
+                    </p>
+
+                <% } %>
+
+            </div>
+
+            <div class="badge <%= results.oemCompliance.toLowerCase() %>">
+
+                <%= results.oemCompliance %>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPERIENCE -->
+
+        <div class="check-card">
+
+            <div class="check-info">
+
+                <h3>Past Experience</h3>
+
+                <p>
+                    Required Contracts:
+                    <strong>
+                        <%= results.requiredContracts %>
+                    </strong>
+                </p>
+
+                <p>
+                    Completed Contracts:
+                    <strong>
+                        <%= results.experienceContracts !== null
+                            ? results.experienceContracts
+                            : "Not Found" %>
+                    </strong>
+                </p>
+
+                <% if (results.experienceReason) { %>
+
+                    <p class="reason">
+                        <%= results.experienceReason %>
+                    </p>
+
+                <% } %>
+
+            </div>
+
+            <div class="badge <%= results.experienceCompliance.toLowerCase() %>">
+
+                <%= results.experienceCompliance %>
+
+            </div>
+
+        </div>
+
+
+        <!-- BLACKLISTING -->
+
+        <div class="check-card">
+
+            <div class="check-info">
+
+                <h3>Blacklisting / Debarment</h3>
+
+                <p>
+                    Status:
+                    <strong>
+                        <%= results.blacklistingStatus || "Not Found" %>
+                    </strong>
+                </p>
+
+                <% if (results.blacklistingReason) { %>
+
+                    <p class="reason">
+                        <%= results.blacklistingReason %>
+                    </p>
+
+                <% } %>
+
+            </div>
+
+            <div class="badge <%= results.blacklistingCompliance.toLowerCase() %>">
+
+                <%= results.blacklistingCompliance %>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DOCUMENTS -->
+
+    <div class="section">
+
+        <h2>Documents Analyzed</h2>
+
+        <div class="documents-list">
+
+            <% results.documents.forEach(function(doc) { %>
+
+                <div class="document-row">
+
+                    <span>
+                        📄 <%= doc.filename %>
+                    </span>
+
+                    <span class="document-type">
+                        <%= doc.type %>
+                    </span>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    </div>
+
+
+    <!-- IMPORTANT NOTICE -->
+
+    <div class="notice">
+
+        <strong>⚠ Human Verification Required</strong>
+
+        <p>
+            AI-assisted analysis provides compliance indicators
+            and risk information. Final bidder qualification or
+            disqualification must be decided by the authorized
+            procurement officer.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
